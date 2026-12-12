@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Prescribing"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6f3b7c6d-79fd-4d8c-a10f-8347e9385b40"
+  }
+}

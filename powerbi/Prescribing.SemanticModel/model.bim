@@ -1,0 +1,662 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Prescribing\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "39329e12-fba6-4aac-9d78-87f2b7d63304",
+        "fromColumn": "Month start",
+        "fromTable": "Prescribing",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_64df129d-f97d-47fe-a4e3-434d3c83a23f"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Prescribing",
+        "columns": [
+          {
+            "name": "Region",
+            "dataType": "string",
+            "lineageTag": "31f2b9f0-3f99-408e-b100-d02993976ecd",
+            "sourceColumn": "Region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "lineageTag": "8d3266b4-de6c-44fa-bf1b-f205f7c7901e",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Actual",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "2d70ff31-a4ed-4762-ac32-571dcf9a5ae6",
+            "sourceColumn": "Actual",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Holdout",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "8984ac08-ebc3-4b61-b34c-0bb13047597a",
+            "sourceColumn": "Holdout",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Benchmark",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "90cd3f71-a590-4bc1-b80a-c2660a23843e",
+            "sourceColumn": "Benchmark",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Forecast",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "5f62880d-5551-4a99-9338-6be99de8a919",
+            "sourceColumn": "Forecast",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Absolute error",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "57c0fb2e-a941-457e-aaa9-f5c1ef1341fa",
+            "sourceColumn": "Absolute error",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Annual period",
+            "dataType": "string",
+            "lineageTag": "74f07288-c2bf-4076-85d2-31f495a28dba",
+            "sourceColumn": "Annual period",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month start",
+            "dataType": "dateTime",
+            "formatString": "MMM yyyy",
+            "lineageTag": "8df8b4af-1f25-4452-b1fd-c9835300b7dc",
+            "sourceColumn": "Month start",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Date Hierarchy",
+                  "table": "LocalDateTable_64df129d-f97d-47fe-a4e3-434d3c83a23f"
+                },
+                "isDefault": true,
+                "relationship": "39329e12-fba6-4aac-9d78-87f2b7d63304"
+              }
+            ]
+          }
+        ],
+        "lineageTag": "efa215e1-ca1a-445b-85c4-79d1375584b1",
+        "measures": [
+          {
+            "name": "Observed items",
+            "expression": "SUM(Prescribing[Actual])",
+            "formatString": "#,0",
+            "lineageTag": "5ffcd0ae-041d-4732-bfbd-d9b65e41c214"
+          },
+          {
+            "name": "Holdout prediction",
+            "expression": "SUM(Prescribing[Holdout])",
+            "formatString": "#,0",
+            "lineageTag": "12ebc427-78f2-410f-a48d-9fa796a4a8be"
+          },
+          {
+            "name": "Benchmark prediction",
+            "expression": "SUM(Prescribing[Benchmark])",
+            "formatString": "#,0",
+            "lineageTag": "ff914853-f634-4d88-8384-2206b1ddd048"
+          },
+          {
+            "name": "Forecast items",
+            "expression": "SUM(Prescribing[Forecast])",
+            "formatString": "#,0",
+            "lineageTag": "dc7f7219-1e87-4438-8efb-219ddc6fbb55"
+          },
+          {
+            "name": "Holdout MAE",
+            "expression": "AVERAGE(Prescribing[Absolute error])",
+            "formatString": "#,0",
+            "lineageTag": "0a24929c-6ffc-45e3-9a4b-24d8aad18785"
+          },
+          {
+            "name": "Benchmark MAE",
+            "expression": "AVERAGEX(FILTER(Prescribing, NOT ISBLANK(Prescribing[Benchmark])), ABS(Prescribing[Actual] - Prescribing[Benchmark]))",
+            "formatString": "#,0",
+            "lineageTag": "1e2c43aa-2419-4c24-a036-32d26c004182"
+          },
+          {
+            "name": "Latest annual items",
+            "expression": "CALCULATE([Observed items], Prescribing[Annual period] = \"Latest\")",
+            "formatString": "#,0",
+            "lineageTag": "322dfc6b-e7cd-4167-a0d4-372bbbf5a017"
+          },
+          {
+            "name": "Previous annual items",
+            "expression": "CALCULATE([Observed items], Prescribing[Annual period] = \"Previous\")",
+            "formatString": "#,0",
+            "lineageTag": "e75e0c41-5cd4-4e8d-91f0-f8dc04157b40"
+          },
+          {
+            "name": "Added items",
+            "expression": "[Latest annual items] - [Previous annual items]",
+            "formatString": "#,0",
+            "lineageTag": "74e9d4aa-b880-464b-8b33-f0b13bee32f0"
+          },
+          {
+            "name": "Annual growth",
+            "expression": "DIVIDE([Added items], [Previous annual items])",
+            "formatString": "0.0%",
+            "lineageTag": "c0331323-6ea1-4c26-9780-a14553efbf14"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Snapshot",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let Rows = Json.Document(Binary.FromText(\"W1siTG9uZG9uIiwiMjAyMi0wNyIsNjE5MDgzLG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJMb25kb24iLCIyMDIyLTA4Iiw2MzQzOTYsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIkxvbmRvbiIsIjIwMjItMDkiLDY0MTAwMCxudWxsLG51bGwsbnVsbCxudWxsLCJPdGhlciJdLFsiTG9uZG9uIiwiMjAyMi0xMCIsNjQxMDk0LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJMb25kb24iLCIyMDIyLTExIiw2NTE2OTAsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIkxvbmRvbiIsIjIwMjItMTIiLDY1NTcwMSxudWxsLG51bGwsbnVsbCxudWxsLCJPdGhlciJdLFsiTG9uZG9uIiwiMjAyMy0wMSIsNjY1NDU5LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJMb25kb24iLCIyMDIzLTAyIiw2MTY3NzAsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIkxvbmRvbiIsIjIwMjMtMDMiLDcwMTU4NixudWxsLG51bGwsbnVsbCxudWxsLCJPdGhlciJdLFsiTG9uZG9uIiwiMjAyMy0wNCIsNjM4NzA5LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJMb25kb24iLCIyMDIzLTA1Iiw2ODU3MjEsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIkxvbmRvbiIsIjIwMjMtMDYiLDY5MTI4MyxudWxsLG51bGwsbnVsbCxudWxsLCJPdGhlciJdLFsiTG9uZG9uIiwiMjAyMy0wNyIsNjkzMjQ5LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJMb25kb24iLCIyMDIzLTA4Iiw3MDkyODIsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIkxvbmRvbiIsIjIwMjMtMDkiLDcwMDYxOSxudWxsLG51bGwsbnVsbCxudWxsLCJQcmV2aW91cyJdLFsiTG9uZG9uIiwiMjAyMy0xMCIsNzE2NjI4LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJMb25kb24iLCIyMDIzLTExIiw3Mjc3OTcsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIkxvbmRvbiIsIjIwMjMtMTIiLDcxNzgxNyxudWxsLG51bGwsbnVsbCxudWxsLCJQcmV2aW91cyJdLFsiTG9uZG9uIiwiMjAyNC0wMSIsNzUxNzI1LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJMb25kb24iLCIyMDI0LTAyIiw3MTUzMjYsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIkxvbmRvbiIsIjIwMjQtMDMiLDczMTg0OCxudWxsLG51bGwsbnVsbCxudWxsLCJQcmV2aW91cyJdLFsiTG9uZG9uIiwiMjAyNC0wNCIsNzU5NTA4LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJMb25kb24iLCIyMDI0LTA1Iiw3NzkyODksbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIkxvbmRvbiIsIjIwMjQtMDYiLDczNTI2NyxudWxsLG51bGwsbnVsbCxudWxsLCJQcmV2aW91cyJdLFsiTG9uZG9uIiwiMjAyNC0wNyIsODA0OTM4LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNC0wOCIsNzc0ODM4LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNC0wOSIsNzY0NzE1LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNC0xMCIsODE1NTYwLG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNC0xMSIsNzk0OTk2LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNC0xMiIsODA1Njc1LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNS0wMSIsODMyOTE1LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNS0wMiIsNzU3NTY1LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNS0wMyIsODA1NjEwLG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNS0wNCIsODE0NjQ0LDgyNzYxOSw3NTk1MDgsbnVsbCwxMjk3NSwiTGF0ZXN0Il0sWyJMb25kb24iLCIyMDI1LTA1Iiw4NDA2NzIsODQ5MTczLDc3OTI4OSxudWxsLDg1MDEsIkxhdGVzdCJdLFsiTG9uZG9uIiwiMjAyNS0wNiIsODE4NjM5LDgwMTIwNCw3MzUyNjcsbnVsbCwxNzQzNSwiTGF0ZXN0Il0sWyJMb25kb24iLCIyMDI1LTA3IixudWxsLG51bGwsbnVsbCw4NzU2OTIsbnVsbCwiT3RoZXIiXSxbIkxvbmRvbiIsIjIwMjUtMDgiLG51bGwsbnVsbCxudWxsLDg0Mjk0NyxudWxsLCJPdGhlciJdLFsiTG9uZG9uIiwiMjAyNS0wOSIsbnVsbCxudWxsLG51bGwsODMxOTM0LG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMi0wNyIsNTgyOTUyLG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMi0wOCIsNjA1MjgxLG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMi0wOSIsNjAzMzM0LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMi0xMCIsNjAzMzM4LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMi0xMSIsNjE3NTY2LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMi0xMiIsNjMzMTk1LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0wMSIsNjMzMTQ0LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0wMiIsNTg4MTg0LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0wMyIsNjc0Mjk3LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0wNCIsNjE3MTM5LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0wNSIsNjY0MzU5LG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0wNiIsNjcyMzgwLG51bGwsbnVsbCxudWxsLG51bGwsIk90aGVyIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0wNyIsNjY0MDg5LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0wOCIsNjkxMjYzLG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0wOSIsNjc5MzMwLG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0xMCIsNjkzMzExLG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0xMSIsNzAzNjQ5LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyMy0xMiIsNzE1NTQ2LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyNC0wMSIsNzMzMzYyLG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyNC0wMiIsNjk3OTY3LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyNC0wMyIsNzIyNTk3LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyNC0wNCIsNzQ5NjEzLG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyNC0wNSIsNzcwMzYxLG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyNC0wNiIsNzIzODI3LG51bGwsbnVsbCxudWxsLG51bGwsIlByZXZpb3VzIl0sWyJTb3V0aCBFYXN0IiwiMjAyNC0wNyIsNzkxMzg1LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiU291dGggRWFzdCIsIjIwMjQtMDgiLDc3MTYwMCxudWxsLG51bGwsbnVsbCxudWxsLCJMYXRlc3QiXSxbIlNvdXRoIEVhc3QiLCIyMDI0LTA5Iiw3NTE1NDUsbnVsbCxudWxsLG51bGwsbnVsbCwiTGF0ZXN0Il0sWyJTb3V0aCBFYXN0IiwiMjAyNC0xMCIsNzk1NTAyLG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiU291dGggRWFzdCIsIjIwMjQtMTEiLDc3MTM5NyxudWxsLG51bGwsbnVsbCxudWxsLCJMYXRlc3QiXSxbIlNvdXRoIEVhc3QiLCIyMDI0LTEyIiw4MDEzNTIsbnVsbCxudWxsLG51bGwsbnVsbCwiTGF0ZXN0Il0sWyJTb3V0aCBFYXN0IiwiMjAyNS0wMSIsODEzOTU1LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiU291dGggRWFzdCIsIjIwMjUtMDIiLDczNzg5OSxudWxsLG51bGwsbnVsbCxudWxsLCJMYXRlc3QiXSxbIlNvdXRoIEVhc3QiLCIyMDI1LTAzIiw3OTEyMTIsbnVsbCxudWxsLG51bGwsbnVsbCwiTGF0ZXN0Il0sWyJTb3V0aCBFYXN0IiwiMjAyNS0wNCIsNzkzNDA4LDgxNTQzOCw3NDk2MTMsbnVsbCwyMjAzMCwiTGF0ZXN0Il0sWyJTb3V0aCBFYXN0IiwiMjAyNS0wNSIsODMzODI1LDgzODAwOCw3NzAzNjEsbnVsbCw0MTgzLCJMYXRlc3QiXSxbIlNvdXRoIEVhc3QiLCIyMDI1LTA2Iiw4MDEwNDcsNzg3Mzg4LDcyMzgyNyxudWxsLDEzNjU5LCJMYXRlc3QiXSxbIlNvdXRoIEVhc3QiLCIyMDI1LTA3IixudWxsLG51bGwsbnVsbCw4NTY0NTAsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIEVhc3QiLCIyMDI1LTA4IixudWxsLG51bGwsbnVsbCw4MzUwMzksbnVsbCwiT3RoZXIiXSxbIlNvdXRoIEVhc3QiLCIyMDI1LTA5IixudWxsLG51bGwsbnVsbCw4MTMzMzUsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIyLTA3Iiw0NjQzOTIsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIyLTA4Iiw0ODM5NzQsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIyLTA5Iiw0ODI3NzUsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIyLTEwIiw0ODE5NzQsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIyLTExIiw0OTk1NjQsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIyLTEyIiw1MDQ3NjEsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTAxIiw1MDUxMzQsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTAyIiw0NzI3MjQsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTAzIiw1NDQwNjUsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTA0Iiw0OTE4MDksbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTA1Iiw1MjI4NDQsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTA2Iiw1MzgyMDgsbnVsbCxudWxsLG51bGwsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTA3Iiw1MjU4NjksbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTA4Iiw1NTA4NTksbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTA5Iiw1MzM5ODksbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTEwIiw1NDk4NTYsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTExIiw1NjA4MzcsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDIzLTEyIiw1NjAwMDgsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDI0LTAxIiw1Nzg0NDAsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDI0LTAyIiw1NDgxMjQsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDI0LTAzIiw1NzAxNzksbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDI0LTA0Iiw1ODUyNjQsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDI0LTA1Iiw2MDU2NTAsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDI0LTA2Iiw1Njk3NTQsbnVsbCxudWxsLG51bGwsbnVsbCwiUHJldmlvdXMiXSxbIlNvdXRoIFdlc3QiLCIyMDI0LTA3Iiw2MTUzODgsbnVsbCxudWxsLG51bGwsbnVsbCwiTGF0ZXN0Il0sWyJTb3V0aCBXZXN0IiwiMjAyNC0wOCIsNjA0MTY4LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiU291dGggV2VzdCIsIjIwMjQtMDkiLDU4NTQ1OCxudWxsLG51bGwsbnVsbCxudWxsLCJMYXRlc3QiXSxbIlNvdXRoIFdlc3QiLCIyMDI0LTEwIiw2MjQwMDksbnVsbCxudWxsLG51bGwsbnVsbCwiTGF0ZXN0Il0sWyJTb3V0aCBXZXN0IiwiMjAyNC0xMSIsNjAzNzQ2LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiU291dGggV2VzdCIsIjIwMjQtMTIiLDYyNTI3MSxudWxsLG51bGwsbnVsbCxudWxsLCJMYXRlc3QiXSxbIlNvdXRoIFdlc3QiLCIyMDI1LTAxIiw2MzM5NjMsbnVsbCxudWxsLG51bGwsbnVsbCwiTGF0ZXN0Il0sWyJTb3V0aCBXZXN0IiwiMjAyNS0wMiIsNTY3ODE3LG51bGwsbnVsbCxudWxsLG51bGwsIkxhdGVzdCJdLFsiU291dGggV2VzdCIsIjIwMjUtMDMiLDYxMzQzMyxudWxsLG51bGwsbnVsbCxudWxsLCJMYXRlc3QiXSxbIlNvdXRoIFdlc3QiLCIyMDI1LTA0Iiw2MTY4NzksNjI2MTI4LDU4NTI2NCxudWxsLDkyNDksIkxhdGVzdCJdLFsiU291dGggV2VzdCIsIjIwMjUtMDUiLDY0NDUwMyw2NDc5MzgsNjA1NjUwLG51bGwsMzQzNSwiTGF0ZXN0Il0sWyJTb3V0aCBXZXN0IiwiMjAyNS0wNiIsNjE3OTI2LDYwOTUzNSw1Njk3NTQsbnVsbCw4MzkxLCJMYXRlc3QiXSxbIlNvdXRoIFdlc3QiLCIyMDI1LTA3IixudWxsLG51bGwsbnVsbCw2NTY4NTUsbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDI1LTA4IixudWxsLG51bGwsbnVsbCw2NDQ4NzksbnVsbCwiT3RoZXIiXSxbIlNvdXRoIFdlc3QiLCIyMDI1LTA5IixudWxsLG51bGwsbnVsbCw2MjQ5MDgsbnVsbCwiT3RoZXIiXV0=\", BinaryEncoding.Base64)),",
+                "    Source = #table(type table [#\"Region\" = text, #\"Month\" = text, #\"Actual\" = nullable number, #\"Holdout\" = nullable number, #\"Benchmark\" = nullable number, #\"Forecast\" = nullable number, #\"Absolute error\" = nullable number, #\"Annual period\" = text], Rows),",
+                "    Dated = Table.AddColumn(Source, \"Month start\", each DateTime.From(Date.FromText([Month] & \"-01\", [Format=\"yyyy-MM-dd\", Culture=\"en-US\"])), type datetime)",
+                "in Dated"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_c498b228-4be7-4456-a7c9-a325b11acff6",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "b9fcdda0-6a13-4573-be3e-003122d01141",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "81ec3d7c-06b8-4595-888e-4b206b85fd7b",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "4e12fde0-50f4-42d0-97bb-46d773b01e31",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "26dfc0b3-3339-411f-8aa8-bd8207f370c9",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "6063d4b3-07e8-4a24-9a00-2cc847ec5e61",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "325c5f66-9e1d-4399-b4cc-da39545bf7b5",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "60eeadb1-d6cb-4a1c-98f7-c0a6fde153af",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "d6ca4683-524f-4977-8136-c5836a7f2fa9",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "f2c97b5a-127e-4d0a-8d91-82d71116e954",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "925522d3-99c5-4651-a495-675d7a89ddb0",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "695b1296-447e-4423-b72c-474dc2976d0b",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "d7e602ad-4210-4993-8bc9-40dc8bfa168a"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "86ab2a82-96ff-4ce9-9d72-aa2c93d846c1",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_c498b228-4be7-4456-a7c9-a325b11acff6",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_64df129d-f97d-47fe-a4e3-434d3c83a23f",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "5e01be0b-4e66-4a7a-90ed-e7e45866a2b5",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "4c0217a2-b4a2-4a63-b316-8c9d16ab272b",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "217088ea-182f-452b-929d-d2d7529b9be8",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "09ed3f28-abd7-4492-a24f-a0b2671aefaa",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "6b706f83-ab63-4a41-a02c-e31008a9d233",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "c21ae406-5c1f-4213-9504-ca2707a3a640",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "bec6a3e4-5cc3-4ea9-84fc-d86a098ed1b6",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "a42b2b33-1615-4753-b395-64058e6c71a5",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "b9918cff-08ca-4de8-bca8-51e4970a02b8",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "6719c79f-c8e9-4d23-b4e7-64d91fe41164",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "6020e63f-f7a6-420c-99f1-6b69fdd05d15",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "8837147f-c4f6-4a67-99ae-2b71fa1fd9af"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "2b6f138b-1cf4-47b9-9dce-14041c195fe0",
+        "partitions": [
+          {
+            "name": "LocalDateTable_64df129d-f97d-47fe-a4e3-434d3c83a23f",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('Prescribing'[Month start])), 1, 1), Date(Year(MAX('Prescribing'[Month start])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      }
+    ]
+  }
+}

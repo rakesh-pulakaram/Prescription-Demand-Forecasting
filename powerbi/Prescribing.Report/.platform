@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Prescribing"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "add9c075-4f44-4ac5-acf5-3e77d44bbecc"
+  }
+}

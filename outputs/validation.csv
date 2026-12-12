@@ -1,0 +1,73 @@
+region,model,training_end,target_month,actual,prediction,absolute_error
+London,Same month last year,2024-03-01,2024-04-01,759508,638709,120799
+London,Same month last year,2024-03-01,2024-05-01,779289,685721,93568
+London,Same month last year,2024-03-01,2024-06-01,735267,691283,43984
+London,Same month last year,2024-06-01,2024-07-01,804938,693249,111689
+London,Same month last year,2024-06-01,2024-08-01,774838,709282,65556
+London,Same month last year,2024-06-01,2024-09-01,764715,700619,64096
+London,Same month last year,2024-09-01,2024-10-01,815560,716628,98932
+London,Same month last year,2024-09-01,2024-11-01,794996,727797,67199
+London,Same month last year,2024-09-01,2024-12-01,805675,717817,87858
+London,Same month last year,2024-12-01,2025-01-01,832915,751725,81190
+London,Same month last year,2024-12-01,2025-02-01,757565,715326,42239
+London,Same month last year,2024-12-01,2025-03-01,805610,731848,73762
+London,Seasonal with recent growth,2024-03-01,2024-04-01,759508,707957,51551
+London,Seasonal with recent growth,2024-03-01,2024-05-01,779289,760066,19223
+London,Seasonal with recent growth,2024-03-01,2024-06-01,735267,766231,30964
+London,Seasonal with recent growth,2024-06-01,2024-07-01,804938,782102,22836
+London,Seasonal with recent growth,2024-06-01,2024-08-01,774838,800190,25352
+London,Seasonal with recent growth,2024-06-01,2024-09-01,764715,790416,25701
+London,Seasonal with recent growth,2024-09-01,2024-10-01,815560,798863,16697
+London,Seasonal with recent growth,2024-09-01,2024-11-01,794996,811313,16317
+London,Seasonal with recent growth,2024-09-01,2024-12-01,805675,800188,5487
+London,Seasonal with recent growth,2024-12-01,2025-01-01,832915,840027,7112
+London,Seasonal with recent growth,2024-12-01,2025-02-01,757565,799352,41787
+London,Seasonal with recent growth,2024-12-01,2025-03-01,805610,817815,12205
+South East,Same month last year,2024-03-01,2024-04-01,749613,617139,132474
+South East,Same month last year,2024-03-01,2024-05-01,770361,664359,106002
+South East,Same month last year,2024-03-01,2024-06-01,723827,672380,51447
+South East,Same month last year,2024-06-01,2024-07-01,791385,664089,127296
+South East,Same month last year,2024-06-01,2024-08-01,771600,691263,80337
+South East,Same month last year,2024-06-01,2024-09-01,751545,679330,72215
+South East,Same month last year,2024-09-01,2024-10-01,795502,693311,102191
+South East,Same month last year,2024-09-01,2024-11-01,771397,703649,67748
+South East,Same month last year,2024-09-01,2024-12-01,801352,715546,85806
+South East,Same month last year,2024-12-01,2025-01-01,813955,733362,80593
+South East,Same month last year,2024-12-01,2025-02-01,737899,697967,39932
+South East,Same month last year,2024-12-01,2025-03-01,791212,722597,68615
+South East,Seasonal with recent growth,2024-03-01,2024-04-01,749613,701231,48382
+South East,Seasonal with recent growth,2024-03-01,2024-05-01,770361,754886,15475
+South East,Seasonal with recent growth,2024-03-01,2024-06-01,723827,764000,40173
+South East,Seasonal with recent growth,2024-06-01,2024-07-01,791385,762629,28756
+South East,Seasonal with recent growth,2024-06-01,2024-08-01,771600,793835,22235
+South East,Seasonal with recent growth,2024-06-01,2024-09-01,751545,780131,28586
+South East,Seasonal with recent growth,2024-09-01,2024-10-01,795502,788668,6834
+South East,Seasonal with recent growth,2024-09-01,2024-11-01,771397,800428,29031
+South East,Seasonal with recent growth,2024-09-01,2024-12-01,801352,813961,12609
+South East,Seasonal with recent growth,2024-12-01,2025-01-01,813955,822145,8190
+South East,Seasonal with recent growth,2024-12-01,2025-02-01,737899,782465,44566
+South East,Seasonal with recent growth,2024-12-01,2025-03-01,791212,810076,18864
+South West,Same month last year,2024-03-01,2024-04-01,585264,491809,93455
+South West,Same month last year,2024-03-01,2024-05-01,605650,522844,82806
+South West,Same month last year,2024-03-01,2024-06-01,569754,538208,31546
+South West,Same month last year,2024-06-01,2024-07-01,615388,525869,89519
+South West,Same month last year,2024-06-01,2024-08-01,604168,550859,53309
+South West,Same month last year,2024-06-01,2024-09-01,585458,533989,51469
+South West,Same month last year,2024-09-01,2024-10-01,624009,549856,74153
+South West,Same month last year,2024-09-01,2024-11-01,603746,560837,42909
+South West,Same month last year,2024-09-01,2024-12-01,625271,560008,65263
+South West,Same month last year,2024-12-01,2025-01-01,633963,578440,55523
+South West,Same month last year,2024-12-01,2025-02-01,567817,548124,19693
+South West,Same month last year,2024-12-01,2025-03-01,613433,570179,43254
+South West,Seasonal with recent growth,2024-03-01,2024-04-01,585264,548302,36962
+South West,Seasonal with recent growth,2024-03-01,2024-05-01,605650,582902,22748
+South West,Seasonal with recent growth,2024-03-01,2024-06-01,569754,600031,30277
+South West,Seasonal with recent growth,2024-06-01,2024-07-01,615388,596242,19146
+South West,Seasonal with recent growth,2024-06-01,2024-08-01,604168,624576,20408
+South West,Seasonal with recent growth,2024-06-01,2024-09-01,585458,605448,19990
+South West,Seasonal with recent growth,2024-09-01,2024-10-01,624009,616184,7825
+South West,Seasonal with recent growth,2024-09-01,2024-11-01,603746,628489,24743
+South West,Seasonal with recent growth,2024-09-01,2024-12-01,625271,627560,2289
+South West,Seasonal with recent growth,2024-12-01,2025-01-01,633963,641566,7603
+South West,Seasonal with recent growth,2024-12-01,2025-02-01,567817,607941,40124
+South West,Seasonal with recent growth,2024-12-01,2025-03-01,613433,632403,18970
